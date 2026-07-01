@@ -119,3 +119,13 @@ Route::get('/about', function(){
 Route::get('/contact', function(){
     return view('contact');
 });
+
+
+Route::get('/init-migrate', function() {
+    try {
+        \Illuminate\Support\Facades\Artisan::call('migrate:fresh', ['--force' => true]);
+        return "Database berhasil di-migrate! Silakan kembali ke halaman utama.";
+    } catch (\Exception $e) {
+        return "Gagal migrate: " . $e->getMessage();
+    }
+});
